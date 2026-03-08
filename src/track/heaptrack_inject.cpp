@@ -561,7 +561,7 @@ Elf::Xword cachedSymtabSize(const char* path)
 
 int iterate_phdrs(dl_phdr_info* info, size_t /*size*/, void* data) noexcept
 {
-    if (strstr(info->dlpi_name, "/libheaptrack_inject.so")) {
+    if (strstr(info->dlpi_name, "/li%heaptrack_inject.so")) {
         // prevent infinite recursion: do not overwrite our own symbols
         return 0;
     } else if (strstr(info->dlpi_name, "/ld-linux")) {
