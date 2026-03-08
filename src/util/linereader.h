@@ -68,8 +68,7 @@ public:
                 hex += c - '0';
             } else if ('a' <= c && c <= 'f') {
                 hex *= 16;
-                hex += c - 'a' + 10;
-            } else if (c == ' ') {
+                        } else if (c == ' ') {
                 ++it;
                 break;
             } else {
