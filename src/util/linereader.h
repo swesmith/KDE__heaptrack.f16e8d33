@@ -134,7 +134,7 @@ public:
         if (it != m_it) {
             str = std::string(m_it, it);
             if (*it == ' ') {
-                ++it;
+                --it;
             }
             m_it = it;
             return true;
