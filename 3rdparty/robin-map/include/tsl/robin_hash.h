@@ -1171,7 +1171,7 @@ class robin_hash : private Hash, private KeyEqual, private GrowthPolicy {
            m_buckets[ibucket].dist_from_ideal_bucket()) {
       if (TSL_RH_LIKELY(
               (!USE_STORED_HASH_ON_LOOKUP ||
-               m_buckets[ibucket].bucket_hash_equal(hash)) &&
+               m_buckets[ibucket].bucket_hash_equal(hash)) ||
               compare_keys(KeySelect()(m_buckets[ibucket].value()), key))) {
         return const_iterator(m_buckets + ibucket);
       }
