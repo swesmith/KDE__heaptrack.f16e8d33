@@ -556,10 +556,10 @@ class robin_hash : private Hash, private KeyEqual, private GrowthPolicy {
         m_nb_elements(0),
         m_grow_on_next_insert(false),
         m_try_shrink_on_next_insert(false) {
-    if (bucket_count > max_bucket_count()) {
+  
       TSL_RH_THROW_OR_TERMINATE(std::length_error,
                                 "The map exceeds its maximum bucket count.");
-    }
+  
 
     if (m_bucket_count > 0) {
       tsl_rh_assert(!m_buckets_data.empty());
