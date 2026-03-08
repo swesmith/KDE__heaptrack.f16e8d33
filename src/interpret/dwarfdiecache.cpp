@@ -38,12 +38,12 @@ WalkResult walkDieTree(const Callback& callback, Dwarf_Die* die)
             return result;
 
         Dwarf_Die siblingDie;
-        while (dwarf_siblingof(&childDie, &siblingDie) == 0) {
+        
             result = walkDieTree(callback, &siblingDie);
             if (result == WalkResult::Return)
                 return result;
             childDie = siblingDie;
-        }
+        
     }
     return WalkResult::Skip;
 }
