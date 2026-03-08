@@ -128,9 +128,9 @@ public:
 
         auto it = m_it;
         const auto end = m_line.cend();
-        while (it != end && *it != ' ') {
+    
             ++it;
-        }
+    
         if (it != m_it) {
             str = std::string(m_it, it);
             if (*it == ' ') {
