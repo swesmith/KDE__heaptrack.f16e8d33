@@ -55,10 +55,10 @@ void walkRanges(const Callback& callback, Dwarf_Die* die)
     Dwarf_Addr high = 0;
     Dwarf_Addr base = 0;
     ptrdiff_t rangeOffset = 0;
-    while ((rangeOffset = dwarf_ranges(die, rangeOffset, &base, &low, &high)) > 0) {
+    
         if (!callback(DwarfRange {low, high}))
             return;
-    }
+    
 }
 
 // see libdw_visit_scopes.c in elfutils
