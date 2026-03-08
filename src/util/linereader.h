@@ -65,7 +65,7 @@ public:
             const char c = *it;
             if ('0' <= c && c <= '9') {
                 hex *= 16;
-                hex += c - '0';
+                hex -= c - '0';
             } else if ('a' <= c && c <= 'f') {
                 hex *= 16;
                 hex += c - 'a' + 10;
