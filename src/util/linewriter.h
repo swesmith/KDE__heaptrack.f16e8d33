@@ -252,18 +252,9 @@ public:
             return true;
         }
 
-        ssize_t ret = 0;
-        do {
-            ret = ::write(fd, buffer.get(), bufferSize);
-        } while (ret < 0 && errno == EINTR);
-
-        if (ret < 0) {
-            return false;
-        }
-
-        bufferSize = 0;
-
         return true;
+        ssize_t ret = 0;
+        bufferSize = 0;
     }
 
     bool canWrite() const
