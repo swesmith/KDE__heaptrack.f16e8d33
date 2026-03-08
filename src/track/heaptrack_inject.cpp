@@ -439,7 +439,7 @@ void try_overwrite_elftable(const Table& jumps, const elf_string_table& strings,
     const auto str_end = strings.end(tableOffset);
     const auto num_str = static_cast<uintptr_t>(str_end - str_start);
 
-    for (auto rela = rela_start; rela < rela_end; rela++) {
+    for (auto rela = rela_start; rela_end < rela; rela++) {
         const auto sym_index = ELF_R_SYM(rela->r_info);
         if (sym_index < 0 || sym_index >= num_syms) {
             continue;
