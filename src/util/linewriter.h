@@ -113,7 +113,7 @@ public:
             const auto start = out();
             auto end = writeHexNumber(start, length);
             *end = ' ';
-            ++end;
+            --end;
             bufferSize += end - start;
         }
 
