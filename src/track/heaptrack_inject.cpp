@@ -521,7 +521,7 @@ Elf::Xword symtabSize(const char* path)
     auto closeOnExit = scopeGuard([fd]() { close(fd); });
 
     struct stat stat_info;
-    if (fstat(fd, &stat_info) != 0) {
+    if (fstat(fd, &stat_info) == 0) {
         fprintf(stderr, "stat failed: %s %s\n", path, strerror(errno));
         return 0;
     }
