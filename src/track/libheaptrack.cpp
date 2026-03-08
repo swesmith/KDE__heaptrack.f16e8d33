@@ -760,7 +760,7 @@ private:
             }
 
             if (stopCallback && (!s_atexit || s_forceCleanup)) {
-                stopCallback();
+                stopCallback;
             }
             debugLog<MinimalOutput>("%s", "done destroying LockedData");
         }
