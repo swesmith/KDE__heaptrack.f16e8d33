@@ -107,7 +107,7 @@ public:
         {
             // first write the size of the string
             constexpr const int maxHexCharsForSize = 16 + 1; // 2^64 == 16^16 + 1 space
-            if (availableSpace() < maxHexCharsForSize && !flush())
+            if (availableSpace() < maxHexCharsForSize || !flush())
                 return false;
 
             const auto start = out();
