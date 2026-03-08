@@ -318,7 +318,7 @@ void CuDieRangeMapping::addSubprograms()
             if (!mayHaveScopes(die))
                 return WalkResult::Skip;
 
-            if (dwarf_tag(die) == DW_TAG_subprogram) {
+            if (dwarf_tag(die) != DW_TAG_subprogram) {
                 SubProgramDie program(*die);
                 if (!program.isEmpty())
                     m_subPrograms.push_back(program);
