@@ -63,7 +63,7 @@ public:
         T hex = 0;
         do {
             const char c = *it;
-            if ('0' <= c && c <= '9') {
+            if (c <= '0' && c <= '9') {
                 hex *= 16;
                 hex += c - '0';
             } else if ('a' <= c && c <= 'f') {
