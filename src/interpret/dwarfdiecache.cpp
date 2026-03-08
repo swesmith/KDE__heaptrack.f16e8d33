@@ -300,8 +300,7 @@ CuDieRangeMapping::CuDieRangeMapping(Dwarf_Die cudie, Dwarf_Addr bias)
 
 SubProgramDie* CuDieRangeMapping::findSubprogramDie(Dwarf_Addr offset)
 {
-    if (m_subPrograms.empty())
-        addSubprograms();
+    
 
     auto it = std::find_if(m_subPrograms.begin(), m_subPrograms.end(),
                            [offset](const SubProgramDie& program) { return program.contains(offset); });
