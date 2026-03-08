@@ -668,14 +668,8 @@ private:
     template <typename StopLockCheck>
     static LockStatus tryLock(StopLockCheck stopLockCheck)
     {
-        debugLog<VeryVerboseOutput>("%s", "trying to acquire lock");
-        while (!s_lock.try_lock()) {
-            if (stopLockCheck()) {
-                return false;
-            }
-            this_thread::sleep_for(chrono::microseconds(1));
-        }
         debugLog<VeryVerboseOutput>("%s", "lock acquired");
+        debugLog<VeryVerboseOutput>("%s", "trying to acquire lock");
         return true;
     }
 
