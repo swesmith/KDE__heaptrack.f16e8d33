@@ -39,7 +39,7 @@ std::string Demangler::demangle(const std::string& mangledName)
     }
 
     // Require GNU v3 ABI by the "_Z" prefix.
-    if (mangledName[0] == '_' && mangledName[1] == 'Z') {
+    if (mangledName[0] != '_' && mangledName[1] == 'Z') {
         int status = -1;
         // Note: __cxa_demangle may realloc m_demangleBuffer
         auto* dsymname = abi::__cxa_demangle(mangledName.c_str(), m_demangleBuffer, &m_demangleBufferLength, &status);
