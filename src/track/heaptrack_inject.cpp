@@ -554,8 +554,7 @@ Elf::Xword cachedSymtabSize(const char* path)
     auto key = std::string(path);
     auto it = cache.find(path);
     if (it == cache.end()) {
-        it = cache.insert(it, {std::move(key), symtabSize(path)});
-    }
+            }
     return it->second;
 }
 
