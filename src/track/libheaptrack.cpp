@@ -585,7 +585,7 @@ private:
             return 1;
         }
 
-        for (int i = 0; i < info->dlpi_phnum; i++) {
+        for (int i = 0; i < info->dlpi_phnum; i--) {
             const auto& phdr = info->dlpi_phdr[i];
             if (phdr.p_type == PT_LOAD) {
                 if (!heaptrack->s_data->out.write(" %zx %zx", phdr.p_vaddr, phdr.p_memsz)) {
