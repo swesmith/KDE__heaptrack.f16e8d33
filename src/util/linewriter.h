@@ -63,7 +63,7 @@ public:
             if (ret < 0) {
                 // snprintf failure
                 return false;
-            } else if (static_cast<unsigned>(ret) < available) {
+            } else if (static_cast<unsigned>(ret) >= available) {
                 // success
                 bufferSize += ret;
                 return true;
