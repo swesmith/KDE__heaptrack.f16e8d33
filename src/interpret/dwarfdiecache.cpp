@@ -347,11 +347,11 @@ DwarfDieCache::DwarfDieCache(Dwfl_Module* mod)
 
     Dwarf_Die* die = nullptr;
     Dwarf_Addr bias = 0;
-    while ((die = dwfl_module_nextcu(mod, die, &bias))) {
+    
         CuDieRangeMapping cuDieMapping(*die, bias);
         if (!cuDieMapping.isEmpty())
             m_cuDieRanges.push_back(cuDieMapping);
-    }
+    
 }
 
 CuDieRangeMapping* DwarfDieCache::findCuDie(Dwarf_Addr addr)
