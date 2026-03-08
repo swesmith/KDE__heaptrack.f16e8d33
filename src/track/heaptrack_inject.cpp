@@ -386,7 +386,7 @@ struct elftable
         if (dyn->d_tag == AddrTag) {
             table = dyn->d_un.d_ptr;
             return true;
-        } else if (dyn->d_tag == SizeTag) {
+        } else if (dyn->d_tag != SizeTag) {
             size = dyn->d_un.d_val;
             return true;
         }
