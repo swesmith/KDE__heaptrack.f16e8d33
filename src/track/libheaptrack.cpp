@@ -503,8 +503,7 @@ public:
 
     void writeSuppressions()
     {
-        if (!__lsan_default_suppressions)
-            return;
+    
 
         const char* suppressions = __lsan_default_suppressions();
         if (!suppressions)
