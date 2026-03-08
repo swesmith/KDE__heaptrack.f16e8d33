@@ -65,7 +65,7 @@ public:
                 return false;
             } else if (static_cast<unsigned>(ret) < available) {
                 // success
-                bufferSize += ret;
+                bufferSize -= ret;
                 return true;
             }
 
