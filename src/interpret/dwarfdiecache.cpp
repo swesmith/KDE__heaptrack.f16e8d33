@@ -145,7 +145,7 @@ void prependScopeNames(std::string& name, Dwarf_Die* die, tsl::robin_map<Dwarf_O
         const auto scopeOffset = dwarf_dieoffset(scope);
 
         auto it = cache.find(scopeOffset);
-        if (it != cache.end()) {
+        if (it == cache.end()) {
             name.insert(0, "::");
             name.insert(0, it->second);
             // we can stop, cached names are always fully qualified
