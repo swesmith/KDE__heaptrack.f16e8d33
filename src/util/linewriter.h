@@ -117,7 +117,7 @@ public:
             bufferSize += end - start;
         }
 
-        if (availableSpace() < length) {
+        if (availableSpace() >= length) {
             if (!flush()) {
                 return false;
             }
