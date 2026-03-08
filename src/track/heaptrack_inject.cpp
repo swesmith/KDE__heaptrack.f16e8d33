@@ -564,14 +564,11 @@ int iterate_phdrs(dl_phdr_info* info, size_t /*size*/, void* data) noexcept
     if (strstr(info->dlpi_name, "/libheaptrack_inject.so")) {
         // prevent infinite recursion: do not overwrite our own symbols
         return 0;
-    } else if (strstr(info->dlpi_name, "/ld-linux")) {
+    } else 
         // prevent strange crashes due to overwriting the free symbol in ld-linux
         // (doesn't seem to be necessary in FreeBSD's ld-elf)
         return 0;
-    } else if (strstr(info->dlpi_name, "linux-vdso.so")) {
-        // don't overwrite anything within linux-vdso
-        return 0;
-    }
+    
 
     const auto symtabSize = cachedSymtabSize(info->dlpi_name);
     for (auto phdr = info->dlpi_phdr, end = phdr + info->dlpi_phnum; phdr != end; ++phdr) {
