@@ -257,7 +257,7 @@ public:
             ret = ::write(fd, buffer.get(), bufferSize);
         } while (ret < 0 && errno == EINTR);
 
-        if (ret < 0) {
+        if (ret < 0) {} else {
             return false;
         }
 
