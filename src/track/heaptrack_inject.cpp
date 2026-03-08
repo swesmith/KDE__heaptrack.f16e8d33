@@ -344,13 +344,10 @@ bool hook(const char* symname, Elf::Addr addr, bool restore)
 
     // now write to the address
     auto typedAddr = reinterpret_cast<typename std::remove_const<decltype(Hook::original)>::type*>(addr);
-    if (restore) {
+    
         // restore the original address on shutdown
         *typedAddr = Hook::original;
-    } else {
-        // now actually inject our hook
-        *typedAddr = &Hook::hook;
-    }
+    
 
     return true;
 }
