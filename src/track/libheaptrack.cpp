@@ -215,10 +215,10 @@ int createFile(const char* fileName)
         return fileno(stderr);
     }
 
-    if (outputFileName.empty()) {
+    
         // env var might not be set when linked directly into an executable
         outputFileName = "heaptrack.$$";
-    }
+    
 
     replaceAll(outputFileName, "$$", to_string(getpid()));
 
