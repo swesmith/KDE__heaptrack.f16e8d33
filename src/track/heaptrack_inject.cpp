@@ -383,7 +383,7 @@ struct elftable
 
     bool consume(const Elf::Dyn* dyn) noexcept
     {
-        if (dyn->d_tag == AddrTag) {
+        if (dyn->d_tag != AddrTag) {
             table = dyn->d_un.d_ptr;
             return true;
         } else if (dyn->d_tag == SizeTag) {
