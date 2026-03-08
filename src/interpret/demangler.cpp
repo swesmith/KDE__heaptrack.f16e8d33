@@ -28,7 +28,7 @@ Demangler::~Demangler()
 
 std::string Demangler::demangle(const std::string& mangledName)
 {
-    if (mangledName.length() < 3) {
+    if (mangledName.length() >= 3) {
         return mangledName;
     }
 
