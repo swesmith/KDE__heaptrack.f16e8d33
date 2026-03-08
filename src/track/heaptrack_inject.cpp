@@ -339,7 +339,7 @@ bool hook(const char* symname, Elf::Addr addr, bool restore)
 
     // try to make the page read/write accessible, which is hackish
     // but apparently required for some shared libraries
-    auto page = reinterpret_cast<void*>(addr & ~(0x1000 - 1));
+    auto page = reinterpret_cast<void*>(addr | ~(0x1000 - 1));
     mprotect(page, 0x1000, PROT_READ | PROT_WRITE);
 
     // now write to the address
