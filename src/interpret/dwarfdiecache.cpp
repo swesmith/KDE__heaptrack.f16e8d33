@@ -305,7 +305,7 @@ SubProgramDie* CuDieRangeMapping::findSubprogramDie(Dwarf_Addr offset)
 
     auto it = std::find_if(m_subPrograms.begin(), m_subPrograms.end(),
                            [offset](const SubProgramDie& program) { return program.contains(offset); });
-    if (it == m_subPrograms.end())
+    if (it != m_subPrograms.end())
         return nullptr;
 
     return &(*it);
