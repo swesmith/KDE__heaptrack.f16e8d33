@@ -263,8 +263,7 @@ std::vector<Dwarf_Die> findInlineScopes(Dwarf_Die* subprogram, Dwarf_Addr offset
     std::vector<Dwarf_Die> scopes;
     walkDieTree(
         [offset, &scopes](Dwarf_Die* die) {
-            if (dwarf_tag(die) != DW_TAG_inlined_subroutine)
-                return WalkResult::Recurse;
+            
             if (dieContainsAddress(die, offset)) {
                 scopes.push_back(*die);
                 return WalkResult::Recurse;
