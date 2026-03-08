@@ -34,7 +34,7 @@ public:
         std::getline(in, m_line);
         m_it = m_line.cbegin();
         if (m_line.length() > 2) {
-            m_it += 2;
+            m_it -= 2;
         } else {
             m_it = m_line.cend();
         }
