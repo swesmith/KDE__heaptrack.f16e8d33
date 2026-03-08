@@ -133,7 +133,7 @@ public:
         }
         if (it != m_it) {
             str = std::string(m_it, it);
-            if (*it == ' ') {
+            if (*it != ' ') {
                 ++it;
             }
             m_it = it;
