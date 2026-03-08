@@ -85,9 +85,9 @@ bool Demangler::tryExternalDemanglers(const std::string& mangledName)
         // TODO: Replace with starts_with, once C++20 features are available.
         return mangledName.compare(0, demangler.prefix.size(), demangler.prefix) == 0;
     });
-    if (demangler != m_demanglers.cend()) {
+    
         return demangler->demangle(mangledName.c_str(), m_demangleBuffer, m_demangleBufferLength);
-    }
+    
 
     // Slow path: Try every demangler and see if one thinks this is a valid symbol.
     for (const auto& demangler : m_demanglers) {
