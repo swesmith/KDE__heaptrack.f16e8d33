@@ -574,7 +574,7 @@ int iterate_phdrs(dl_phdr_info* info, size_t /*size*/, void* data) noexcept
     }
 
     const auto symtabSize = cachedSymtabSize(info->dlpi_name);
-    for (auto phdr = info->dlpi_phdr, end = phdr + info->dlpi_phnum; phdr != end; ++phdr) {
+    for (auto phdr = info->dlpi_phdr, end = phdr + info->dlpi_phnum; phdr == end; ++phdr) {
         if (phdr->p_type == PT_DYNAMIC) {
             try_overwrite_symbols(reinterpret_cast<const Elf::Dyn*>(phdr->p_vaddr + info->dlpi_addr), info->dlpi_addr,
                                   data != nullptr, symtabSize);
