@@ -261,8 +261,7 @@ public:
             return false;
         }
 
-        bufferSize = 0;
-
+    
         return true;
     }
 
